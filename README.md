@@ -35,6 +35,7 @@ Reached on its own when the task fits, or by the skills above. You can type them
 - **[conventional-commits](./skills/conventional-commits/)** — where a commit is cut and how its message reads, so any skill that ends in commits writes them the same way.
 - **[domain-modeling](./skills/domain-modeling/)** — sharpens your project's vocabulary while you talk, writing the glossary and the ADRs under it the moment they settle.
 - **[interviewing](./skills/interviewing/)** — the design-tree interview itself, behind `/define-scope`. Type `/interviewing` for the interview without the docs.
+- **[research](./skills/research/)** — answers questions that need facts from outside the repository, citing every claim, primary sources first.
 
 ### How they compose
 
@@ -61,6 +62,7 @@ flowchart TB
     interviewing(["interviewing"])
     domain-modeling(["domain-modeling"])
     conventional-commits(["conventional-commits"])
+    research(["research"])
   end
 
   define-scope --> interviewing
@@ -72,7 +74,7 @@ flowchart TB
   classDef user fill:#2563eb,stroke:#1d4ed8,color:#fff
   classDef model fill:#7c3aed,stroke:#6d28d9,color:#fff
   class define-scope,write-plan,implement-plan,commit-work,address-review user
-  class interviewing,domain-modeling,conventional-commits model
+  class interviewing,domain-modeling,conventional-commits,research model
   style you fill:transparent,stroke:#2563eb,stroke-dasharray:4 4
   style agent fill:transparent,stroke:#7c3aed,stroke-dasharray:4 4
 ```
