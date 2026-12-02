@@ -82,6 +82,10 @@ flowchart TB
   style agent fill:transparent,stroke:#7c3aed,stroke-dasharray:4 4
 ```
 
+## Acknowledgements
+
+These skills draw on the work of [Matt Pocock](https://github.com/mattpocock/skills), [HumanLayer](https://github.com/humanlayer/skills), [Addy Osmani](https://github.com/addyosmani/agent-skills), [CodelyTV](https://github.com/CodelyTV/agent-harness) and [Jesse Vincent's Superpowers](https://github.com/obra/superpowers), among others.
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
