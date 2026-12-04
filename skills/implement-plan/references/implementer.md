@@ -19,3 +19,5 @@ The orchestrator gives you: the path to `task-N.md`, your worktree, the round nu
    - **Deviations:** where you departed from what the task asked.
    - **Trade-offs:** what you gave up, and for what.
    - **Open questions:** what stays unresolved, or needs the human.
+
+   The first three become the body of your task's commit, so write each point as one line giving the why the diff cannot show, and leave a block empty when nothing belongs in it.

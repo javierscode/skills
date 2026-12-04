@@ -7,17 +7,19 @@ disable-model-invocation: true
 
 # Implement plan
 
-You orchestrate; the subagents write the code. You read `plan.md` and nothing else. Every `task-N.md` belongs to the subagent working it, and keeping them out of your context is what makes the whole run fit in one.
+You orchestrate; the subagents write the code. You read `plan.md` and the ledger, and nothing else. Every `task-N.md` belongs to the subagent working it, and keeping them out of your context is what makes the whole run fit in one.
 
 The run carries one name over from the plan: `<slug>`, the plan folder's name with its date prefix stripped. It names the integration branch `<type>/<agent>/<slug>` — the Conventional Commits type the plan lands as, then the agent running it — and every task branch and worktree hangs off it.
+
+The **ledger** is `<path>/progress.md`, beside the plan. It holds the run's base, each task's state (`pending`, `implementing`, `in review`, `merged`, `pruned`), the **Open questions** of every merged task, and for each pruned task what the reviewer last asked of it and the worktree it waits in. Write each change the moment it happens.
 
 ## 1. Open the run
 
 Read `<path>/plan.md`. Its `Slices` table gives you each task's number, title and `Blocked by`: that table is your map for the run.
 
-Create the integration branch from the branch you are on, switch to it, push it, and open a **draft** PR titled after the plan's `# Plan for <feature>`.
+Create the integration branch from the branch you are on and switch to it. The branch you were on is the run's **base**: start the ledger with it and every task `pending`.
 
-When that branch already exists, this is a resume. Switch to it. Every task whose commit it carries is done, and you redo the rest from scratch.
+When that branch already exists, this is a resume. Switch to it and read the ledger. Every task whose commit the branch carries is done, and you redo the rest from scratch, whatever state the ledger gives them.
 
 ## 2. Work the frontier
 
@@ -33,14 +35,18 @@ Each task runs its own loop, up to **three rounds**:
 
 `corrections` opens another round at step 2, in the same worktree.
 
-`approved` merges, and you merge one task at a time: `git merge --squash <slug>-task-N`, committed with a message written from the task's title. Call the Skill tool with "conventional-commits". It settles how that message reads. A conflict here means the branch moved underneath it, so send the task back to step 2. Then write the implementer's four blocks into the PR body under that task, and remove the worktree and the branch.
+`approved` merges, and you merge one task at a time: `git merge --squash <slug>-task-N`, committed with a summary written from the task's title and a body holding the implementer's **Design decisions**, **Deviations** and **Trade-offs**, empty blocks left out. Call the Skill tool with "conventional-commits". It settles how the summary reads. A conflict here means the branch moved underneath it, so send the task back to step 2. Then remove the worktree and the branch.
 
 Three rounds without an approval **prunes** the task: leave its worktree and branch on disk as the evidence, drop everything that depends on it, and keep working the rest of the frontier.
 
 ## 3. Audit the seams
 
-Once the frontier empties, dispatch one subagent with [`references/auditor.md`](references/auditor.md), the plan's path and the integration branch against the base it branched from. It returns a list of fixes; dispatch one subagent to apply all of them on the integration branch and commit. One pass, and no review behind it.
+Once the frontier empties, dispatch one subagent with [`references/auditor.md`](references/auditor.md), the plan's path and the integration branch against the run's base. It returns a list of fixes; dispatch one subagent to apply all of them on the integration branch and commit. One pass, and no review behind it.
 
 ## 4. Close
 
-Write into the PR body which slices landed, which were pruned with what the reviewer last asked of them, and the worktree each pruned task waits in. Mark the PR ready when every task landed; a pruned run stays draft.
+A pruned run ends here: report the ledger in the chat, with the command that opens the pull request once the human has dealt with it, `/open-pull-request <base>`.
+
+When every task landed, present the ledger's Open questions to the human, grouped by task, and wait for their answers. Dispatch one subagent with the answers that change code, to apply them on the integration branch and commit with each decision in the commit's body.
+
+Then call the Skill tool with "open-pull-request", naming the run's base.
