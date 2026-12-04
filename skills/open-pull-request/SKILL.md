@@ -1,6 +1,7 @@
 ---
 name: open-pull-request
 description: Opens the current branch's pull request, with a body written for the reviewer and before/after evidence of the change. Use when opening a pull request.
+argument-hint: "Nothing, or the base branch to open it against."
 ---
 
 # Open pull request
@@ -18,7 +19,7 @@ gh pr view --json number,url,body,baseRefName
 gh repo view --json defaultBranchRef
 ```
 
-When a pull request is open for the branch, this run updates it, and its `baseRefName` is the base. Otherwise the base is the default branch.
+When a pull request is open for the branch, this run updates it, and its `baseRefName` is the base. Otherwise the base is the branch named in the arguments or the conversation, or else the default branch.
 
 Fetch the base, then read every commit and the whole diff against it: `git log origin/<base>..HEAD` and `git diff origin/<base>...HEAD`.
 

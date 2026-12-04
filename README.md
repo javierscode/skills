@@ -70,6 +70,7 @@ flowchart TB
   define-scope --> interviewing
   define-scope --> domain-modeling
   implement-plan --> conventional-commits
+  implement-plan --> open-pull-request
   commit-work --> conventional-commits
   address-review --> conventional-commits
   open-pull-request --> conventional-commits
