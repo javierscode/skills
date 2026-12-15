@@ -4,6 +4,10 @@ A catalog of Agent Skills, published as `javierscode/skills` and installed with 
 
 Skills follow the open [Agent Skills spec](https://agentskills.io/specification) and must work unchanged in Claude Code, Codex and Cursor.
 
+## Vocabulary
+
+[`docs/GLOSSARY.md`](docs/GLOSSARY.md) holds the words skills share: what passes from scope to plan to run. Read it before writing or editing a skill or the README, and name things the way it does.
+
 ## Layout
 
 ```
