@@ -19,7 +19,7 @@ Read `<path>/plan.md`. Its `Slices` table gives you each task's number, title an
 
 Create the integration branch from the branch you are on and switch to it. The branch you were on is the run's **base**: start the ledger with it and every task `pending`.
 
-When that branch already exists, this is a resume. Switch to it and read the ledger. Every task whose commit the branch carries is done, and you redo the rest from scratch, whatever state the ledger gives them.
+When that branch already exists, this is a resume. Switch to it and read the ledger. Every task whose commit the branch carries is done, and you work the rest, whatever state the ledger gives them.
 
 ## 2. Work the frontier
 
@@ -29,7 +29,7 @@ The frontier runs as a **pipeline**: the moment a subagent returns, take that ta
 
 Each task runs its own loop, up to **three rounds**:
 
-1. **Worktree.** `git worktree add -b <slug>-task-N .git/implement-plan/<slug>/task-N` off the integration branch, then make it runnable: copy the git-ignored local files the repo needs, and install with the command its lockfile names.
+1. **Worktree.** Give the task a worktree on the branch `<slug>-task-N`, off the integration branch. When that branch already exists, reuse it and its worktree. Then make it runnable: copy the git-ignored local files the repo needs, and install with the command its lockfile names.
 2. **Implement.** Dispatch a subagent with [`references/implementer.md`](references/implementer.md), the path to `task-N.md`, its worktree, the round number, the corrections from the last round, and the **Deviations** and **Open questions** its direct blockers reported. It returns four blocks.
 3. **Review.** Dispatch a subagent with [`references/reviewer.md`](references/reviewer.md), the path to `task-N.md` and the worktree. It returns `approved`, or `corrections` with a list.
 
