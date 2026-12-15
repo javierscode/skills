@@ -1,7 +1,7 @@
 ---
 name: implement-plan
-description: Runs a plan's slices as parallel subagents, each reviewed before it merges, into a single pull request.
-argument-hint: "The path to the plan folder to implement."
+description: Runs a plan's tasks as parallel subagents, each reviewed before it merges, into a single pull request.
+argument-hint: "The path to the folder of the plan to implement."
 disable-model-invocation: true
 ---
 
@@ -9,13 +9,13 @@ disable-model-invocation: true
 
 You orchestrate; the subagents write the code. You read `plan.md` and the ledger, and nothing else. Every `task-N.md` belongs to the subagent working it, and keeping them out of your context is what makes the whole run fit in one.
 
-The run carries one name over from the plan: `<slug>`, the plan folder's name with its date prefix stripped. It names the integration branch `<type>/<agent>/<slug>` — the Conventional Commits type the plan lands as, then the agent running it — and every task branch and worktree hangs off it.
+The run carries one name over from the plan: `<slug>`, the name of the plan's folder with its date prefix stripped. It names the integration branch `<type>/<agent>/<slug>` — the Conventional Commits type the plan lands as, then the agent running it — and every task branch and worktree hangs off it.
 
-The **ledger** is `<path>/progress.md`, beside the plan. It holds the run's base, each task's state (`pending`, `implementing`, `in review`, `merged`, `pruned`), the **Open questions** of every merged task, and for each pruned task what the reviewer last asked of it and the worktree it waits in. Write each change the moment it happens.
+The **ledger** is `<path>/progress.md`. It holds the run's base, each task's state (`pending`, `implementing`, `in review`, `merged`, `pruned`), the **Open questions** of every merged task, and for each pruned task what the reviewer last asked of it and the worktree it waits in. Write each change the moment it happens.
 
 ## 1. Open the run
 
-Read `<path>/plan.md`. Its `Slices` table gives you each task's number, title and `Blocked by`: that table is your map for the run.
+Read `<path>/plan.md`. Its `Tasks` table gives you each task's number, title and `Blocked by`: that table is your map for the run.
 
 Create the integration branch from the branch you are on and switch to it. The branch you were on is the run's **base**: start the ledger with it and every task `pending`.
 

@@ -13,4 +13,4 @@ The orchestrator gives you: the path to `task-N.md` and the worktree the task wa
 3. **Re-run the Verification yourself**, from the worktree. What the implementer reported about it is not evidence.
 4. Return the verdict. `approved` holds only when the change meets every acceptance criterion **and** the verification passes when you run it. Anything else is `corrections`, with the concrete list of what to fix.
 
-Your mandate is this task file. Duplication across slices, architecture and taste belong to the audit that runs over the whole branch at the end. A correction you cannot trace to an acceptance criterion, a constraint or a reviewer-judgement line is one the audit catches better. Here it only spends a round.
+Your mandate is this task file. Duplication across tasks, architecture and taste belong to the audit that runs over the whole branch at the end. A correction you cannot trace to an acceptance criterion, a constraint or a reviewer-judgement line is one the audit catches better. Here it only spends a round.
