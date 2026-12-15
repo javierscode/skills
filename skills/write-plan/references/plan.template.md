@@ -16,7 +16,7 @@ What every task respects and none may change: closed API contracts, design-syste
 
 - <constraint>
 
-## Slices
+## Tasks
 
 Numbered so each task follows everything it depends on. A task can start once everything in `Blocked by` is done.
 

@@ -13,8 +13,8 @@ npx skills@latest add javierscode/skills
 From an idea to a pull request, one skill per step:
 
 1. **`/define-scope`** — settle every decision with you, writing the glossary and the ADRs along the way.
-2. **`/write-plan`** — cut that scope into vertical slices, one file per task.
-3. **`/implement-plan`** — run the slices as reviewed subagents into a single pull request.
+2. **`/write-plan`** — turn that brief into a plan, one file per task.
+3. **`/implement-plan`** — run the plan's tasks as reviewed subagents into a single pull request.
 
 ## Skills
 
@@ -25,8 +25,8 @@ Typed as `/name`. Nothing else can reach them, so this list is what you have to 
 - **[address-review](./skills/address-review/)** — works through your pull request's review comments one at a time, with approval before commits, pushes and replies.
 - **[commit-work](./skills/commit-work/)** — cuts your working tree into one commit per intent, shows you the proposal, and commits once you approve.
 - **[define-scope](./skills/define-scope/)** — interviews you one question at a time until every decision is settled, writing the glossary and the ADRs as it goes.
-- **[implement-plan](./skills/implement-plan/)** — runs a plan's slices as parallel subagents, each one reviewed before it merges, into a single pull request.
-- **[write-plan](./skills/write-plan/)** — turns what you decided in the session into a plan of vertical slices, one file per task, written once you approve the breakdown.
+- **[implement-plan](./skills/implement-plan/)** — runs a plan's tasks as parallel subagents, each one reviewed before it merges, into a single pull request.
+- **[write-plan](./skills/write-plan/)** — turns a brief into a plan of vertical-slice tasks, one file per task, written once you approve the breakdown.
 
 ### The agent invokes these
 

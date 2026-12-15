@@ -1,6 +1,6 @@
-# <Imperative title, one action>
+  # <Imperative title, one action>
 
-<One paragraph: the end-to-end behaviour this slice makes work, seen from the outside.>
+<One paragraph: the end-to-end behaviour this task makes work, seen from the outside.>
 
 ## Acceptance criteria
 
@@ -16,26 +16,26 @@ Commands that run as they are from the repo root and pass or fail clearly, provi
 
 ## Constraints
 
-Keep when the scope fixed something this slice respects without changing it. Each one verifiable here appears as an acceptance criterion too.
+Keep when the scope fixed something this task respects without changing it. Each one verifiable here appears as an acceptance criterion too.
 
 - <constraint>
 
 ## Interfaces
 
-Keep when this slice shares names or types with another. Each implementer sees only their own file, so write the names in both files.
+Keep when this task shares names or types with another. Each implementer sees only their own file, so write the names in both files.
 
 - Consumes <name> with <signature or shape>, from `task-N`
 - Produces <name> with <signature or shape>, for `task-N`
 
 ## Reading context
 
-Code the exploration found that the implementer would not find on their own. What this slice changes goes in `Files affected`.
+Code the exploration found that the implementer would not find on their own. What this task changes goes in `Files affected`.
 
-- <full path from the repo root>:<first line>-<last line> shows <what this slice takes from it>
+- <full path from the repo root>:<first line>-<last line> shows <what this task takes from it>
 
 ## Files affected
 
-What this slice creates or modifies. A forecast, not a finding.
+What this task creates or modifies. A forecast, not a finding.
 
 - <full path from the repo root>
 
