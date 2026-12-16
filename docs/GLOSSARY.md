@@ -21,3 +21,8 @@ _Not_: slice
 
 **Task branch**: The branch `<slug>-task-N` that one task of an `implement-plan` run is built on, off the integration branch. It is the task's identity on disk: its worktree is whichever one has this branch checked out, wherever that worktree lives.
 _Not_: task worktree path
+
+## TDD
+
+**Contract**: The tests written for one unit of behaviour before its implementation, failing on their assertions against stubs. Once implementation starts, what they assert is fixed; only how they reach the behaviour may change. An `implement-plan` run commits it alone, red, before the implementation. That commit is the contract commit.
+_Not_: spec, test batch

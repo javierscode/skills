@@ -9,7 +9,7 @@ What makes a commit one commit, and how its message reads. The cut comes first, 
 
 ## The cut
 
-A commit is one **intent**: what fits in a sentence with no "and" in it. Not one type and not one folder. Code and its test are a single intent, and one feature touching backend and frontend is one commit.
+A commit is one **intent**: what fits in a sentence with no "and" in it. Not one type and not one folder. Code and its test are a single intent, and one feature touching backend and frontend is one commit. A **contract** is the exception. Tests written ahead of their code, committed with their stubs, are an intent of their own. That commit is whole though its tests fail.
 
 Files are the unit, and the intent outranks the file: when one file carries two intents, it splits by hunk.
 
@@ -29,7 +29,7 @@ A commit that would not build or would not make sense applied alone is not whole
 - `ci`: CI configuration files and scripts
 - `chore`: does not modify src or test files
 - `revert`: reverts a previous commit
-- `test`: adds missing tests or corrects existing ones
+- `test`: adds missing tests, corrects existing ones, or commits a contract
 
 **The scope.** Optional. Add a scope when the summary alone does not say where the change is. Take it from the area the commit touches: a module, a package. Use the vocabulary the codebase already has for it.
 

@@ -37,6 +37,7 @@ Reached on its own when the task fits, or by the skills above. You can type them
 - **[interviewing](./skills/interviewing/)** — the design-tree interview itself, behind `/define-scope`. Type `/interviewing` for the interview without the docs.
 - **[open-pull-request](./skills/open-pull-request/)** — opens your branch's pull request with a body written for the reviewer and before/after evidence of the change.
 - **[research](./skills/research/)** — answers questions that need facts from outside the repository, citing every claim, primary sources first.
+- **[tdd](./skills/tdd/)** — TDD adapted to agents. The tests go first as a contract and go red before any code exists, and the code turns them green without changing what they assert.
 
 ### How they compose
 
@@ -65,12 +66,14 @@ flowchart TB
     conventional-commits(["conventional-commits"])
     open-pull-request(["open-pull-request"])
     research(["research"])
+    tdd(["tdd"])
   end
 
   define-scope --> interviewing
   define-scope --> domain-modeling
   implement-plan --> conventional-commits
   implement-plan --> open-pull-request
+  implement-plan --> tdd
   commit-work --> conventional-commits
   address-review --> conventional-commits
   open-pull-request --> conventional-commits
@@ -78,14 +81,14 @@ flowchart TB
   classDef user fill:#2563eb,stroke:#1d4ed8,color:#fff
   classDef model fill:#7c3aed,stroke:#6d28d9,color:#fff
   class define-scope,write-plan,implement-plan,commit-work,address-review user
-  class interviewing,domain-modeling,conventional-commits,open-pull-request,research model
+  class interviewing,domain-modeling,conventional-commits,open-pull-request,research,tdd model
   style you fill:transparent,stroke:#2563eb,stroke-dasharray:4 4
   style agent fill:transparent,stroke:#7c3aed,stroke-dasharray:4 4
 ```
 
 ## Acknowledgements
 
-These skills draw on the work of [Matt Pocock](https://github.com/mattpocock/skills), [HumanLayer](https://github.com/humanlayer/skills), [Addy Osmani](https://github.com/addyosmani/agent-skills), [CodelyTV](https://github.com/CodelyTV/agent-harness) and [Jesse Vincent's Superpowers](https://github.com/obra/superpowers), among others.
+These skills draw on the work of [Matt Pocock](https://github.com/mattpocock/skills), [HumanLayer](https://github.com/humanlayer/skills), [Addy Osmani](https://github.com/addyosmani/agent-skills), [CodelyTV](https://github.com/CodelyTV/agent-harness), [Jesse Vincent's Superpowers](https://github.com/obra/superpowers), [TDD Guard](https://github.com/nizos/tdd-guard) and [Anthropic's Claude Code best practices](https://code.claude.com/docs/en/best-practices), among others. The `tdd` skill also draws on [Kent Beck on augmented coding](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes), [Birgitta Böckeler on TDD inside the agent loop](https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html) and [Simon Willison on red/green TDD](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/).
 
 ## License
 
