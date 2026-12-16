@@ -1,4 +1,4 @@
-  # <Imperative title, one action>
+# <Imperative title, one action>
 
 <One paragraph: the end-to-end behaviour this task makes work, seen from the outside.>
 

@@ -1,4 +1,4 @@
-  ---
+---
 name: write-plan
 description: Turns a brief into a plan of vertical-slice tasks, one file per task, written once you approve the breakdown.
 argument-hint: "Nothing, or the path to a file holding the brief."
