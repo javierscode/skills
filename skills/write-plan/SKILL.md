@@ -42,7 +42,7 @@ You end when the order respects every dependency and no task leaves the system b
 
 ## 4. Approval
 
-Present the breakdown: one line per task with its title, its size, what it delivers and what blocks it. Ask whether the cuts and the order are right, and iterate.
+Present the breakdown: one line per task with its title, its size, what it delivers and what blocks it. Under each line, list the task's acceptance criteria, each with its example of input and expected result, and the interface they are tested through. The implementer turns these into tests before writing any code, and holds the code to them. Ask whether the cuts, the order and the criteria are right, and iterate.
 
 You write files only once the user approves the breakdown.
 

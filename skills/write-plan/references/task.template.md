@@ -4,8 +4,10 @@
 
 ## Acceptance criteria
 
-- [ ] <Verifiable condition, happy path>
-- [ ] <Verifiable condition, on invalid input or a missing resource>
+Tested through <the public interface the tests exercise: a function, an endpoint, a command>.
+
+- [ ] <Verifiable condition, happy path>. Example: <input> gives <expected result>
+- [ ] <Verifiable condition, on invalid input or a missing resource>. Example: <input> gives <expected result>
 
 ## Verification
 
