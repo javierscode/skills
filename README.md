@@ -38,6 +38,7 @@ Reached on its own when the task fits, or by the skills above. You can type them
 - **[open-pull-request](./skills/open-pull-request/)** — opens your branch's pull request with a body written for the reviewer and before/after evidence of the change.
 - **[research](./skills/research/)** — answers questions that need facts from outside the repository, citing every claim, primary sources first.
 - **[tdd](./skills/tdd/)** — TDD adapted to agents. The tests go first as a contract and go red before any code exists, and the code turns them green without changing what they assert.
+- **[ts-handbook](./skills/ts-handbook/)** — my house rules for TypeScript apps on Effect and React, alone or in a monorepo: where each file goes, how it is named, and how it is tested. It is strongly opinionated and fires on any TypeScript backend or frontend work, so install it only in projects that follow these rules.
 
 ### How they compose
 
@@ -67,6 +68,7 @@ flowchart TB
     open-pull-request(["open-pull-request"])
     research(["research"])
     tdd(["tdd"])
+    ts-handbook(["ts-handbook"])
   end
 
   define-scope --> interviewing
@@ -81,7 +83,7 @@ flowchart TB
   classDef user fill:#2563eb,stroke:#1d4ed8,color:#fff
   classDef model fill:#7c3aed,stroke:#6d28d9,color:#fff
   class define-scope,write-plan,implement-plan,commit-work,address-review user
-  class interviewing,domain-modeling,conventional-commits,open-pull-request,research,tdd model
+  class interviewing,domain-modeling,conventional-commits,open-pull-request,research,tdd,ts-handbook model
   style you fill:transparent,stroke:#2563eb,stroke-dasharray:4 4
   style agent fill:transparent,stroke:#7c3aed,stroke-dasharray:4 4
 ```
