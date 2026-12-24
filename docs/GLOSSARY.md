@@ -15,6 +15,14 @@ _Not_: plan folder
 **Task**: One unit of a plan: a vertical slice of the scope, verifiable on its own, described in its own `task-N.md`.
 _Not_: slice
 
+## Prototyping
+
+**Prototype**: Throwaway code that answers one design question, about logic or UI. The user tries it and judges.
+_Not_: spike, proof of concept, mockup
+
+**Verdict**: What a prototype ends in: the question, the user's answer, the reason for it, and the branch `prototype/<slug>` that holds the code.
+_Not_: result, conclusion
+
 ## Implementing a plan
 
 **Integration branch**: The branch `<type>/<agent>/<slug>` that an `implement-plan` run creates from its base and squash-merges every approved task into. The run's pull request is opened from it.
