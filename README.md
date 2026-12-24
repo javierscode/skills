@@ -39,7 +39,7 @@ Reached on its own when the task fits, or by the skills above. You can type them
 - **[prototype](./skills/prototype/)** — answers one design question with throwaway code you try. Logic gets an HTML page with a button per action, and UI gets several variants on the real page. When the idea is the agent's, it asks you before building.
 - **[research](./skills/research/)** — answers questions that need facts from outside the repository, citing every claim, primary sources first.
 - **[tdd](./skills/tdd/)** — TDD adapted to agents. The tests go first as a contract and go red before any code exists, and the code turns them green without changing what they assert.
-- **[ts-handbook](./skills/ts-handbook/)** — my house rules for TypeScript apps on Effect and React, alone or in a monorepo: where each file goes, how it is named, and how it is tested. It is strongly opinionated and fires on any TypeScript backend or frontend work, so install it only in projects that follow these rules.
+- **[ts-handbook](./skills/ts-handbook/)** — my house rules for TypeScript apps on Effect and React, alone or in a monorepo: how code is split into deep modules, where each file goes, how it is named, and how it is tested. It is strongly opinionated and fires on any TypeScript backend or frontend work, so install it only in projects that follow these rules.
 
 ### How they compose
 

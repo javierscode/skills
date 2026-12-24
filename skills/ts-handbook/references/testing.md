@@ -1,6 +1,20 @@
 # Testing
 
-Tests prove behaviour. They call what a client calls, a controller or a page, and assert what the client gets back and what changed. You can then refactor the code underneath without touching them.
+Tests prove behaviour. Each behaviour is tested once, through the interface of the module that owns it, and the test asserts what the caller gets back and what changed. You can then refactor the code behind that interface without touching the test.
+
+## Who owns a behaviour
+
+| Tested through | Behaviour it owns |
+|---|---|
+| A controller | Decoding, the answer to each outcome, and the logic of its use case. |
+| A page | What the user sees and does, its components and independent hooks included. |
+| An actor | Its operations and how its state evolves: order, queues, recovery. |
+| A mutation module | The order, the pending state and the cache writes its hooks share. |
+| A shared lookup | What it returns, and each way it fails. |
+| An entity, VO, domain service or state | Its rules. |
+| A port | What its conformance suite defines. |
+
+The modules underneath run for real, over the fakes of the ports. A controller's test provides the real actor and a page's test the real hooks, so the happy path of each proves that the pieces fit.
 
 ## Shared rules
 
@@ -33,10 +47,15 @@ Tests prove behaviour. They call what a client calls, a controller or a page, an
 - Ranges and formats use `it.effect.prop` with a `Schema` as the arbitrary, so hundreds of inputs and their shrunk counterexamples cover the rule.
 - Each endpoint's acceptance tests include one invalid input, which proves the mapping of `SchemaError` to 400. The rules themselves stay in the VO tests.
 
+## Actor and mutation module tests
+
+- An actor's test provides its layer over the fakes, calls its operations, and asserts what they return and what the stores hold.
+- A mutation module's test runs its hooks with `renderHook`, inside the providers a page test uses, and asserts what the hooks return, what the cache holds and what reached the fake's store.
+
 ## Backend acceptance tests
 
-- An acceptance test calls the controller with raw input, provides the fakes, and asserts the whole response and the stores.
-- Test a use case directly only when its logic is too intricate to reach through the controller, and follow the same rules. Before adding one, check the controller's tests do not already cover it.
+- An acceptance test calls the controller with raw input, provides the fakes and any actor it reaches, and asserts the whole response and the stores.
+- A use case is tested through its controller. When its logic is too intricate for that, move the intricate part to the entity or domain service that should own it, and test it there.
 - A route has one test in `<agg>.routes.test.ts`. It sends one in-process request on the happy path through the framework's own test client, and proves that the method and path reach the controller. Behaviour stays in the controller's tests.
 
 ## Frontend acceptance tests

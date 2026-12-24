@@ -47,7 +47,8 @@ A request goes through these layers and back. Each step has its own section belo
 
 ## Queries and mutations
 
-- Each hook has its own file, `application/queries/<agg>/use-<name>.query.ts` or `application/mutations/<agg>/use-<name>.mutation.ts`.
+- An independent hook has its own file, `application/queries/<agg>/use-<name>.query.ts` or `application/mutations/<agg>/use-<name>.mutation.ts`.
+- Mutations form one module when using one right depends on what another did: they share an order, a pending state or a cache entry they write by hand. Invalidating the same keys does not count. The module is named for what they do together, as in `application/mutations/playlist/playlist-edits.mutation.ts`. It holds the state they share, even when a context carries it, and exports the fewest hooks its components need.
 - A query key starts with the aggregate, as in `["playlists", id]`.
 - TanStack's own retry is off with `retry: false`. The adapter retries instead, and only when the transport fails.
 - A mutation invalidates the keys of the aggregate it changed in `onSuccess`.
@@ -60,7 +61,7 @@ A request goes through these layers and back. Each step has its own section belo
 
 ## Client state
 
-- State that a subtree shares goes in a selective context in `application/contexts/<agg>/<name>.context.ts`. The file holds the context, its selector hook and its setter hook, created with `createSelectiveContext`, `createContextSelector` and `createContextSetter`. When the context holds a UI flow, its value is a state from `domain/states/` and its setter applies that state's transitions. The page that owns the subtree mounts the provider.
+- State that a subtree shares, unless a mutation module owns it, goes in a selective context in `application/contexts/<agg>/<name>.context.ts`. The file holds the context, its selector hook and its setter hook, created with `createSelectiveContext`, `createContextSelector` and `createContextSetter`. When the context holds a UI flow, its value is a state from `domain/states/` and its setter applies that state's transitions. The page that owns the subtree mounts the provider.
 - Server data lives in TanStack Query and form data in TanStack Form, so a context holds neither.
 
 ## Pages
